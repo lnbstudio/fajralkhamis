@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فجر الخميس | منظومة الدفاع الجوي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Readex+Pro:wght@600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', '"IBM Plex Sans Arabic"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        night: '#09080E',
+                        nightDeep: '#13111C',
+                        amberGold: '#E5A93C',
+                        lantern: '#F4B860',
+                        tacticalText: '#F5F5F7',
+                        tacticalMuted: '#A1A1AA',
+                        radarGreen: '#1FD682',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-night: #09080E;
+            --bg-deep: #13111C;
+            --accent-amber: #E5A93C;
+            --accent-lantern: #F4B860;
+        }
+
+        body {
+            background: linear-gradient(180deg, #09080E 0%, #0D0B14 55%, #13111C 100%);
+            color: #F5F5F7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Tactical glass panels */
+        .glass-panel {
+            background: rgba(16, 14, 24, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(244, 184, 96, 0.14);
+            transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(244, 184, 96, 0.32);
+            background: rgba(20, 17, 30, 0.84);
+        }
+
+        /* 3D Keyboard Keycaps */
+        .keycap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 2.6rem;
+            height: 2.35rem;
+            padding: 0 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #F5F5F7;
+            background: linear-gradient(180deg, #252034 0%, #14111E 100%);
+            border: 1px solid rgba(244, 184, 96, 0.25);
+            border-bottom: 3px solid #060509;
+            border-radius: 8px;
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            white-space: nowrap;
+            transition: transform 0.15s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .key-row:hover .keycap {
+            border-color: #F4B860;
+            color: #F4B860;
+            transform: translateY(1px);
+        }
+
+        /* Tabs */
+        .tab-btn {
+            position: relative;
+            padding: 0.7rem 0.45rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #A1A1AA;
+            white-space: nowrap;
+            transition: color 0.25s ease;
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            color: #F5F5F7;
+        }
+
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #E5A93C, #F4B860);
+            transform: scaleX(0);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .tab-btn.active::after {
+            transform: scaleX(1);
+        }
+
+        /* Smooth Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Rules Accordion */
+        .rule-body {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s ease;
+        }
+
+        .rule-item.open .rule-body {
+            grid-template-rows: 1fr;
+        }
+
+        .rule-content {
+            overflow: hidden;
+        }
+
+        .rule-chevron {
+            transition: transform 0.28s ease;
+        }
+
+        .rule-item.open .rule-chevron {
+            transform: rotate(180deg);
+            color: #F4B860;
+        }
+
+        /* Bank Card Gradient */
+        .bank-card-gradient {
+            background: linear-gradient(125deg, #4B2E7A 0%, #7C3F6B 48%, #D97736 100%);
+        }
+
+        /* Hide scrollbars cleanly */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Cinematic Footer Wordmark */
+        .footer-wordmark {
+            font-family: 'Readex Pro', 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: clamp(3.2rem, 11vw, 9.5rem);
+            line-height: 1.15;
+            letter-spacing: 0 !important;
+            background: linear-gradient(180deg, #FFFFFF 0%, rgba(244, 184, 96, 0.92) 58%, rgba(229, 169, 60, 0.35) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 18px 48px rgba(229, 169, 60, 0.14);
+        }
+    </style>
+</head>
+<body class="selection:bg-amberGold/25 selection:text-tacticalText">
+
+    <!-- Fullscreen Interactive Air Defense Canvas -->
+    <canvas id="defenseCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Floating Toast Feedback -->
+    <div id="toast" class="fixed bottom-6 left-6 z-50 translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-panel rounded-full px-5 py-2.5 flex items-center gap-2.5 shadow-2xl">
+            <span class="w-2 h-2 rounded-full bg-lantern animate-pulse"></span>
+            <span id="toastMsg" class="text-xs font-bold text-tacticalText">تم تفعيل منظومة الاعتراض</span>
+        </div>
+    </div>
+
+    <!-- 1. Sticky Glassmorphic Navbar -->
+    <header class="fixed top-4 inset-x-0 z-40 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto h-14 sm:h-16 px-4 sm:px-6 rounded-full glass-panel flex items-center justify-between shadow-2xl shadow-black/50">
+            <a href="#hero" class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full border border-lantern/40 bg-lantern/10 flex items-center justify-center text-lantern font-mono text-xs font-bold">
+                    07
+                </span>
+                <span class="font-extrabold text-base sm:text-lg text-tacticalText">فجر الخميس</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm text-tacticalMuted font-semibold">
+                <a href="#hero" class="hover:text-tacticalText transition-colors">الرئيسية</a>
+                <a href="#systems" class="hover:text-tacticalText transition-colors">الإضافات الجديدة</a>
+                <a href="#controls" class="hover:text-tacticalText transition-colors">التحكم</a>
+                <a href="#updates" class="hover:text-tacticalText transition-colors">التحديثات</a>
+                <a href="#rules" class="hover:text-tacticalText transition-colors">القوانين</a>
+            </nav>
+
+            <a href="https://www.roblox.com/share?code=6d9ab6a822307440a0bee38c3f1f670a&type=ExperienceDetails&stamp=1798571902779"
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 bg-amberGold hover:bg-lantern text-night font-extrabold text-xs sm:text-sm px-4 sm:px-5 py-2 rounded-full transition-colors shadow-lg shadow-amberGold/20">
+                <span>العب الآن</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+
+        <!-- 2. Hero Section -->
+        <section id="hero" class="min-h-screen flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-28 pb-16">
+            <div class="max-w-4xl mx-auto">
+                <!-- Stat Badge -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-panel text-xs font-bold mb-7">
+                    <span class="w-2 h-2 rounded-full bg-radarGreen animate-pulse"></span>
+                    <span class="font-mono text-lantern" dir="ltr">54.4K+</span>
+                    <span class="text-tacticalText">زيارة بعد يوم واحد من الافتتاح</span>
+                </div>
+
+                <h1 class="font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight text-tacticalText leading-[1.14]">
+                    فجر الخميس
+                    <span class="block text-lantern mt-1 text-3xl sm:text-5xl lg:text-6xl">منظومة الدفاع الجوي</span>
+                </h1>
+
+                <p class="mt-6 text-base sm:text-lg lg:text-xl text-tacticalMuted max-w-2xl mx-auto leading-relaxed font-medium">
+                    احمِ القاعدة والقرية على Roblox من هجمات الصواريخ الباليستية وأسراب المسيّرات عبر منظومات ثاد وباتريوت والرادارات التكتيكية والرشاشات الثقيلة.
+                </p>
+
+                <!-- Primary Action Buttons -->
+                <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+                    <a href="https://www.roblox.com/share?code=6d9ab6a822307440a0bee38c3f1f670a&type=ExperienceDetails&stamp=1798571902779"
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-amberGold hover:bg-lantern text-night font-extrabold text-sm sm:text-base px-8 py-3.5 rounded-full transition-all shadow-lg shadow-amberGold/25">
+                        <span>العب الآن على Roblox</span>
+                    </a>
+
+                    <a href="https://www.tiktok.com/@fajralkhamis?_r=1&_t=ZS-9CYc33sS7bY"
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 glass-panel text-tacticalText hover:border-lantern/50 font-bold text-sm sm:text-base px-7 py-3.5 rounded-full">
+                        <span>تيك توك الرسمي</span>
+                    </a>
+                </div>
+
+                <!-- Interactive Air Defense Simulation Controls -->
+                <div class="mt-10 pt-8 border-t border-white/10 max-w-2xl mx-auto">
+                    <p class="font-mono text-[11px] uppercase tracking-widest text-tacticalMuted mb-4">
+                        LIVE AIR DEFENSE SIMULATION // تحكّم في الخلفية
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button type="button" onclick="triggerBallisticSalvo()"
+                                class="glass-panel hover:border-lantern px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-tacticalText flex items-center gap-2 transition active:scale-95">
+                            <span class="w-2 h-2 rounded-full bg-lantern"></span>
+                            <span>موجة صواريخ باليستية</span>
+                        </button>
+
+                        <button type="button" onclick="triggerDroneSwarm()"
+                                class="glass-panel hover:border-red-400/70 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-tacticalText flex items-center gap-2 transition active:scale-95">
+                            <span class="w-2 h-2 rounded-full bg-red-400 animate-pulse"></span>
+                            <span>أسراب مسيّرات</span>
+                        </button>
+
+                        <button type="button" onclick="triggerFullDefense()"
+                                class="bg-lantern/15 hover:bg-lantern/25 border border-lantern/45 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-lantern flex items-center gap-2 transition active:scale-95">
+                            <span class="w-2 h-2 rounded-full bg-radarGreen"></span>
+                            <span>اعتراض شامل</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. New Systems Showcase (NO videos): Bank Al-Fajr + My Promotion -->
+        <section id="systems" class="py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="font-mono text-xs text-lantern uppercase tracking-widest">NEW SYSTEMS</span>
+                <h2 class="font-black text-3xl sm:text-4xl text-tacticalText mt-1.5">الإضافات والأنظمة الجديدة</h2>
+                <p class="text-sm sm:text-base text-tacticalMuted mt-2">
+                    واجهات الجوال الجديدة داخل ماب فجر الخميس: إدارة أموالك عبر بنك الفجر ومتابعة إنجازاتك وترقياتك العسكرية.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch reveal">
+
+                <!-- Card 1: Al-Fajr Bank (Light Modern Banking UI Mockup) -->
+                <div class="flex justify-center">
+                    <div class="w-full max-w-[390px] bg-[#F5F6FA] text-[#1A1A2E] rounded-[2.6rem] p-5 sm:p-6 shadow-2xl border-[6px] border-[#262332] flex flex-col justify-between">
+                        <div>
+                            <!-- Top Header -->
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <p class="text-xs text-slate-500 font-semibold">هلا Love</p>
+                                    <h3 class="text-xl font-black text-[#1A1A2E]">بنك الفجر</h3>
+                                </div>
+                                <span class="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center text-slate-600 text-sm font-bold">&lt;</span>
+                            </div>
+
+                            <!-- Balance Card -->
+                            <div class="bank-card-gradient rounded-2xl p-5 text-white shadow-lg relative overflow-hidden">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-semibold text-white/85">الحساب الجاري</span>
+                                    <!-- Sunrise Icon -->
+                                    <svg class="w-6 h-6 text-white/90" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m6.364 1.636l-1.414 1.414M21 12h-2M4 12H2m3.05-6.364L6.464 7.05M16 16a4 4 0 00-8 0m-4 4h16"/>
+                                    </svg>
+                                </div>
+
+                                <div class="mt-3 flex items-baseline gap-2">
+                                    <span id="bankBalance" class="font-black text-3xl tracking-tight font-mono" dir="ltr">5,940.00</span>
+                                    <span class="text-sm font-bold text-white/90">ريال</span>
+                                </div>
+
+                                <div class="mt-4 flex items-center justify-between">
+                                    <button type="button" onclick="toggleBankBalance()" id="toggleBalanceBtn"
+                                            class="inline-flex items-center gap-1.5 bg-white/20 hover:bg-white/30 backdrop-blur px-3 py-1 rounded-full text-xs font-bold transition">
+                                        <span id="toggleBalanceText">إخفاء</span>
+                                    </button>
+                                    <span class="font-mono text-xs text-white/90 tracking-wider" dir="ltr">1010 4027 1123</span>
+                                </div>
+                            </div>
+
+                            <!-- Quick Actions -->
+                            <div class="grid grid-cols-4 gap-2 bg-white rounded-2xl p-3.5 mt-4 shadow-sm">
+                                <div class="flex flex-col items-center gap-1.5">
+                                    <span class="w-10 h-10 rounded-full bg-purple-50 text-purple-700 flex items-center justify-center text-sm font-bold">⇄</span>
+                                    <span class="text-[11px] font-bold text-slate-700">تحويل</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1.5">
+                                    <span class="w-10 h-10 rounded-full bg-purple-50 text-purple-700 flex items-center justify-center text-sm font-bold">✓</span>
+                                    <span class="text-[11px] font-bold text-slate-700">سداد</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1.5">
+                                    <span class="w-10 h-10 rounded-full bg-purple-50 text-purple-700 flex items-center justify-center text-sm font-bold">▭</span>
+                                    <span class="text-[11px] font-bold text-slate-700">بطاقتي</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1.5">
+                                    <span class="w-10 h-10 rounded-full bg-purple-50 text-purple-700 flex items-center justify-center text-sm font-bold">▣</span>
+                                    <span class="text-[11px] font-bold text-slate-700">حصّالتي</span>
+                                </div>
+                            </div>
+
+                            <!-- 7 Days Chart -->
+                            <div class="bg-white rounded-2xl p-4 mt-4 shadow-sm">
+                                <h4 class="text-xs font-extrabold text-slate-800 mb-3">حركة آخر 7 أيام</h4>
+                                <div class="flex items-end justify-between gap-4">
+                                    <div class="space-y-2 text-xs">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-[#16A074]"></span>
+                                            <span class="text-slate-500 font-semibold">داخل:</span>
+                                            <span class="font-extrabold text-[#16A074] font-mono">1,420 ريال</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-[#EB7A35]"></span>
+                                            <span class="text-slate-500 font-semibold">طالع:</span>
+                                            <span class="font-extrabold text-[#1A1A2E] font-mono">100 ريال</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-end gap-2 h-20 pr-2">
+                                        <div class="w-2 h-1.5 rounded-full bg-slate-200"></div>
+                                        <div class="w-2 h-1.5 rounded-full bg-slate-200"></div>
+                                        <div class="w-2 h-1.5 rounded-full bg-slate-200"></div>
+                                        <div class="w-3 h-20 rounded-t-md bg-[#16A074]"></div>
+                                        <div class="w-3 h-7 rounded-t-md bg-[#EB7A35]"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recent Transactions -->
+                            <div class="mt-4">
+                                <div class="flex items-center justify-between mb-2.5 px-1">
+                                    <h4 class="text-xs font-extrabold text-slate-800">آخر العمليات</h4>
+                                    <span class="text-[11px] font-bold text-[#EB7A35]">عرض الكل</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="bg-white rounded-xl p-3 flex items-center justify-between shadow-sm">
+                                        <div class="flex items-center gap-3">
+                                            <span class="w-9 h-9 rounded-full bg-emerald-50 text-[#16A074] flex items-center justify-center font-bold text-sm">↓</span>
+                                            <div>
+                                                <p class="text-xs font-extrabold text-slate-800">إيداع</p>
+                                                <p class="text-[10px] text-slate-400">الأحد 9:30</p>
+                                            </div>
+                                        </div>
+                                        <span class="font-mono text-xs font-extrabold text-[#16A074]" dir="ltr">+1,350.00</span>
+                                    </div>
+                                    <div class="bg-white rounded-xl p-3 flex items-center justify-between shadow-sm">
+                                        <div class="flex items-center gap-3">
+                                            <span class="w-9 h-9 rounded-full bg-emerald-50 text-[#16A074] flex items-center justify-center font-bold text-sm">↓</span>
+                                            <div>
+                                                <p class="text-xs font-extrabold text-slate-800">سحب من الحصّالة</p>
+                                                <p class="text-[10px] text-slate-400">الأحد 9:30</p>
+                                            </div>
+                                        </div>
+                                        <span class="font-mono text-xs font-extrabold text-[#16A074]" dir="ltr">+120.00</span>
+                                    </div>
+                                    <div class="bg-white rounded-xl p-3 flex items-center justify-between shadow-sm">
+                                        <div class="flex items-center gap-3">
+                                            <span class="w-9 h-9 rounded-full bg-purple-50 text-purple-700 flex items-center justify-center font-bold text-sm">↑</span>
+                                            <div>
+                                                <p class="text-xs font-extrabold text-slate-800">تحويل للحصّالة</p>
+                                                <p class="text-[10px] text-slate-400">الأحد</p>
+                                            </div>
+                                        </div>
+                                        <span class="font-mono text-xs font-extrabold text-slate-700" dir="ltr">500.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: My Promotion & Rank Ladder (Dark Military UI Mockup) -->
+                <div class="flex justify-center">
+                    <div class="w-full max-w-[390px] bg-[#141716] text-tacticalText rounded-[2.6rem] p-5 sm:p-6 shadow-2xl border-[6px] border-[#262332] flex flex-col">
+                        <!-- Header -->
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 class="text-xl font-black text-tacticalText">ترقيتي</h3>
+                            <span class="text-amberGold text-lg font-bold">&lt;</span>
+                        </div>
+
+                        <!-- Stats Grid -->
+                        <div class="grid grid-cols-2 gap-3 mb-6">
+                            <div class="bg-[#1D2220] border border-white/5 rounded-2xl p-4">
+                                <span class="font-mono text-2xl font-black text-white">4</span>
+                                <p class="text-[11px] text-tacticalMuted mt-1 font-semibold">مناوبة نظيفة</p>
+                            </div>
+                            <div class="bg-[#1D2220] border border-white/5 rounded-2xl p-4">
+                                <span class="font-mono text-2xl font-black text-white">0</span>
+                                <p class="text-[11px] text-tacticalMuted mt-1 font-semibold">عمل بالقاعدة</p>
+                            </div>
+                            <div class="bg-[#1D2220] border border-white/5 rounded-2xl p-4">
+                                <span class="font-mono text-2xl font-black text-white">3</span>
+                                <p class="text-[11px] text-tacticalMuted mt-1 font-semibold">قضية تهريب</p>
+                            </div>
+                            <div class="bg-[#1D2220] border border-white/5 rounded-2xl p-4">
+                                <span class="font-mono text-2xl font-black text-white">1</span>
+                                <p class="text-[11px] text-tacticalMuted mt-1 font-semibold">مهرب كبير مسكته</p>
+                            </div>
+                            <div class="bg-[#1D2220] border border-white/5 rounded-2xl p-4">
+                                <span class="font-mono text-2xl font-black text-white">18</span>
+                                <p class="text-[11px] text-tacticalMuted mt-1 font-semibold">كيلو سقته</p>
+                            </div>
+                            <div class="bg-[#1D2220] border border-white/5 rounded-2xl p-4">
+                                <span class="font-mono text-2xl font-black text-white" dir="ltr">2:15</span>
+                                <p class="text-[11px] text-tacticalMuted mt-1 font-semibold">ساعات خدمتك</p>
+                            </div>
+                        </div>
+
+                        <!-- Rank Ladder -->
+                        <h4 class="text-sm font-extrabold text-tacticalText mb-3">سلّم الرتب</h4>
+                        <div class="space-y-2.5 flex-1">
+                            <div class="bg-[#1D2220] border border-white/5 hover:border-radarGreen/35 rounded-2xl px-4 py-3 flex items-center justify-between transition">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-10 h-10 rounded-xl bg-black/50 flex items-center justify-center">
+                                        <span class="w-5 h-1 rounded-full bg-radarGreen"></span>
+                                    </span>
+                                    <div>
+                                        <p class="text-sm font-extrabold text-white">رئيس رقباء</p>
+                                        <p class="text-[11px] text-tacticalMuted">36 مناوبة نظيفة</p>
+                                    </div>
+                                </div>
+                                <div class="text-left">
+                                    <p class="font-mono text-sm font-bold text-white">9,000</p>
+                                    <p class="text-[10px] text-tacticalMuted">ريال</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#1D2220] border border-white/5 hover:border-radarGreen/35 rounded-2xl px-4 py-3 flex items-center justify-between transition">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-10 h-10 rounded-xl bg-black/50 flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-radarGreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path d="M6 10l6-4 6 4M6 14l6-4 6 4M6 18l6-4 6 4" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <p class="text-sm font-extrabold text-white">رقيب أول</p>
+                                        <p class="text-[11px] text-tacticalMuted">28 مناوبة نظيفة</p>
+                                    </div>
+                                </div>
+                                <div class="text-left">
+                                    <p class="font-mono text-sm font-bold text-white">8,000</p>
+                                    <p class="text-[10px] text-tacticalMuted">ريال</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#1D2220] border border-white/5 hover:border-radarGreen/35 rounded-2xl px-4 py-3 flex items-center justify-between transition">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-10 h-10 rounded-xl bg-black/50 flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-radarGreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path d="M6 11l6-4 6 4M6 16l6-4 6 4" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <p class="text-sm font-extrabold text-white">رقيب</p>
+                                        <p class="text-[11px] text-tacticalMuted">20 مناوبة نظيفة</p>
+                                    </div>
+                                </div>
+                                <div class="text-left">
+                                    <p class="font-mono text-sm font-bold text-white">7,200</p>
+                                    <p class="text-[10px] text-tacticalMuted">ريال</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#1D2220] border border-white/5 hover:border-radarGreen/35 rounded-2xl px-4 py-3 flex items-center justify-between transition">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-10 h-10 rounded-xl bg-black/50 flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-radarGreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path d="M6 13l6-4 6 4" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <p class="text-sm font-extrabold text-white">وكيل رقيب</p>
+                                        <p class="text-[11px] text-tacticalMuted">14 مناوبة نظيفة</p>
+                                    </div>
+                                </div>
+                                <div class="text-left">
+                                    <p class="font-mono text-sm font-bold text-white">6,500</p>
+                                    <p class="text-[10px] text-tacticalMuted">ريال</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#1D2220] border border-white/5 hover:border-radarGreen/35 rounded-2xl px-4 py-3 flex items-center justify-between transition">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-10 h-10 rounded-xl bg-black/50 flex items-center justify-center">
+                                        <span class="w-4 h-1 rounded-full bg-radarGreen/80"></span>
+                                    </span>
+                                    <div>
+                                        <p class="text-sm font-extrabold text-white">عريف</p>
+                                        <p class="text-[11px] text-tacticalMuted">الرتبة الأساسية</p>
+                                    </div>
+                                </div>
+                                <div class="text-left">
+                                    <p class="font-mono text-sm font-bold text-white">5,900</p>
+                                    <p class="text-[10px] text-tacticalMuted">ريال</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Patch Notes / Latest Updates -->
+        <section id="updates" class="py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+            <div class="glass-panel rounded-3xl p-6 sm:p-9 border-r-4 border-r-amberGold reveal">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span class="font-mono text-xs text-lantern uppercase tracking-widest">PATCH NOTES</span>
+                        <h2 class="font-black text-2xl sm:text-3xl text-tacticalText mt-1">آخر التحديثات</h2>
+                    </div>
+                    <span class="px-3.5 py-1 rounded-full bg-lantern/15 border border-lantern/30 text-lantern text-xs font-bold">
+                        محدّث اليوم
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="rounded-2xl bg-night/70 border border-white/10 p-5">
+                        <span class="font-mono text-xs text-lantern">01</span>
+                        <h3 class="font-extrabold text-tacticalText text-base mt-2">الاستلام صار كل يوم إلى الجمعة</h3>
+                        <p class="text-xs text-tacticalMuted mt-1.5 leading-relaxed">تحديث جدول الاستلام اليومي ليستمر يومياً حتى يوم الجمعة.</p>
+                    </div>
+                    <div class="rounded-2xl bg-night/70 border border-white/10 p-5">
+                        <span class="font-mono text-xs text-lantern">02</span>
+                        <h3 class="font-extrabold text-tacticalText text-base mt-2">تعديل الدركسون</h3>
+                        <p class="text-xs text-tacticalMuted mt-1.5 leading-relaxed">تحسين سلاسة التوجيه واستجابة القيادة للمركبات.</p>
+                    </div>
+                    <div class="rounded-2xl bg-night/70 border border-white/10 p-5">
+                        <span class="font-mono text-xs text-lantern">03</span>
+                        <h3 class="font-extrabold text-tacticalText text-base mt-2">حل مشكلة الاهتزاز</h3>
+                        <p class="text-xs text-tacticalMuted mt-1.5 leading-relaxed">معالجة الاهتزازات غير المرغوبة أثناء القيادة واللعب.</p>
+                    </div>
+                    <div class="rounded-2xl bg-night/70 border border-white/10 p-5">
+                        <span class="font-mono text-xs text-lantern">04</span>
+                        <h3 class="font-extrabold text-tacticalText text-base mt-2">تضعيف الترقيات</h3>
+                        <p class="text-xs text-tacticalMuted mt-1.5 leading-relaxed">إعادة موازنة الترقيات لضمان عدالة التقدم داخل السيرفر.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Keyboard Controls (Keybinds) -->
+        <section id="controls" class="py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+            <div class="mb-8 reveal">
+                <span class="font-mono text-xs text-lantern uppercase tracking-widest">KEYBINDS</span>
+                <h2 class="font-black text-3xl sm:text-4xl text-tacticalText mt-1">دليل التحكم بالكيبورد</h2>
+                <p class="text-sm text-tacticalMuted mt-1.5">اختر القسم لاستعراض جميع أزرار التحكم داخل الماب.</p>
+            </div>
+
+            <div class="flex items-center gap-6 border-b border-white/10 overflow-x-auto no-scrollbar mb-7 reveal" id="controlsTabs">
+                <button type="button" class="tab-btn active" data-cat="basic">الأساسية</button>
+                <button type="button" class="tab-btn" data-cat="car">السيارة</button>
+                <button type="button" class="tab-btn" data-cat="launcher">وحدة الرمي</button>
+                <button type="button" class="tab-btn" data-cat="radar">الرادار</button>
+                <button type="button" class="tab-btn" data-cat="mg">الرشاش</button>
+                <button type="button" class="tab-btn" data-cat="hood">الحارة</button>
+                <button type="button" class="tab-btn" data-cat="commander">القائد (وكيل رقيب وفوق)</button>
+            </div>
+
+            <div id="controlsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 reveal"></div>
+        </section>
+
+        <!-- 6. Server Rules -->
+        <section id="rules" class="py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+            <div class="mb-8 reveal">
+                <span class="font-mono text-xs text-lantern uppercase tracking-widest">SERVER RULES</span>
+                <h2 class="font-black text-3xl sm:text-4xl text-tacticalText mt-1">قوانين سيرفر فجر الخميس</h2>
+                <p class="text-sm text-tacticalMuted mt-1.5">يرجى قراءة القوانين والالتزام بها لضمان بيئة محترمة ومنظمة للجميع.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 reveal" id="rulesGrid"></div>
+
+            <div class="mt-6 glass-panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-r-4 border-r-amberGold reveal">
+                <p class="text-sm text-tacticalMuted leading-relaxed">
+                    <span class="font-extrabold text-tacticalText ml-1.5">العقوبات:</span>
+                    قد تشمل التنبيه أو الإسكات أو الطرد أو الحظر، حسب نوع المخالفة وتكرارها. بدخولك السيرفر، فأنت توافق على الالتزام بهذه القوانين.
+                </p>
+                <span class="text-xs font-extrabold text-lantern shrink-0">إدارة فجر الخميس</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. Studio Footer -->
+    <footer class="relative z-10 border-t border-white/10 py-14 px-4 sm:px-6 bg-night/95">
+        <div class="max-w-6xl mx-auto flex flex-col gap-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-tacticalMuted">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                    <span class="font-extrabold text-sm text-tacticalText">تم تصميم الموقع بواسطة فيصل</span>
+                    <span>•</span>
+                    <div class="inline-flex items-center gap-2 glass-panel rounded-full px-3.5 py-1.5">
+                        <span class="text-[11px] text-tacticalMuted">Discord:</span>
+                        <a href="https://discord.com/users/9w1e" target="_blank" rel="noopener noreferrer"
+                           class="font-mono text-xs font-bold text-lantern hover:underline" dir="ltr">
+                            @9w1e
+                        </a>
+                        <button type="button" onclick="copyDiscordHandle()"
+                                class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-lantern/15 text-lantern hover:bg-lantern/25 transition">
+                            نسخ
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-6 font-bold">
+                    <a href="https://www.roblox.com/share?code=6d9ab6a822307440a0bee38c3f1f670a&type=ExperienceDetails&stamp=1798571902779"
+                       target="_blank" rel="noopener noreferrer" class="hover:text-lantern transition-colors">
+                        العب على Roblox
+                    </a>
+                    <a href="https://www.tiktok.com/@fajralkhamis?_r=1&_t=ZS-9CYc33sS7bY"
+                       target="_blank" rel="noopener noreferrer" class="hover:text-lantern transition-colors">
+                        TikTok @fajralkhamis
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/10 text-center overflow-hidden relative">
+                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-amberGold/10 via-amberGold/5 to-transparent blur-2xl"></div>
+                <p class="footer-wordmark relative z-10 select-none whitespace-nowrap mx-auto text-center">
+                    فجر الخميس
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* =========================================================
+           1. Bank Balance Toggle
+           ========================================================= */
+        let balanceHidden = false;
+        function toggleBankBalance() {
+            balanceHidden = !balanceHidden;
+            document.getElementById('bankBalance').textContent = balanceHidden ? '•••••' : '5,940.00';
+            document.getElementById('toggleBalanceText').textContent = balanceHidden ? 'إظهار' : 'إخفاء';
+        }
+
+        function copyDiscordHandle() {
+            const handle = '9w1e';
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = handle;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast('تم نسخ حساب الديسكورد: 9w1e');
+            } catch (err) {
+                showToast('حساب الديسكورد: 9w1e');
+            }
+        }
+
+        function showToast(message) {
+            const el = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = message;
+            el.classList.remove('translate-y-16', 'opacity-0');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                el.classList.add('translate-y-16', 'opacity-0');
+            }, 2600);
+        }
+
+        /* =========================================================
+           2. Fullscreen Ultra-Realistic Air Defense Canvas Engine
+           ========================================================= */
+        const canvas = document.getElementById('defenseCanvas');
+        const ctx = canvas.getContext('2d');
+        let width = 0, height = 0;
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const stars = Array.from({ length: 75 }, () => ({
+            x: Math.random(),
+            y: Math.random() * 0.72,
+            r: 0.6 + Math.random() * 1.1,
+            a: 0.2 + Math.random() * 0.55
+        }));
+
+        const clouds = Array.from({ length: 6 }, () => ({
+            x: Math.random(),
+            y: 0.14 + Math.random() * 0.42,
+            rx: 150 + Math.random() * 180,
+            ry: 34 + Math.random() * 34,
+            speed: 0.00003 + Math.random() * 0.00005,
+            alpha: 0.035 + Math.random() * 0.03
+        }));
+
+        const threats = [];      // Ballistic missiles
+        const drones = [];       // Low-altitude UAVs
+        const interceptors = []; // THAAD/Patriot
+        const tracers = [];      // C-RAM tracer rounds
+        const smoke = [];
+        const shockwaves = [];
+        const debris = [];
+        const flashes = [];
+        let shake = 0;
+        let frameCount = 0;
+
+        class BallisticMissile {
+            constructor() {
+                this.x = width * (0.1 + Math.random() * 0.8);
+                this.y = -20;
+                const tx = width * (0.18 + Math.random() * 0.64);
+                const ty = height * 0.94;
+                const dist = Math.hypot(tx - this.x, ty - this.y) || 1;
+                const speed = 1.9 + Math.random() * 0.65;
+                this.vx = (tx - this.x) / dist * speed;
+                this.vy = (ty - this.y) / dist * speed;
+                this.angle = Math.atan2(this.vy, this.vx);
+                this.intercepted = false;
+                this.alive = true;
+            }
+            update() {
+                this.vy += 0.014;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.angle = Math.atan2(this.vy, this.vx);
+
+                // Volumetric smoke trail
+                smoke.push({
+                    x: this.x, y: this.y,
+                    vx: (Math.random() - 0.5) * 0.35 + 0.1,
+                    vy: (Math.random() - 0.5) * 0.25,
+                    r: 3 + Math.random() * 2.5,
+                    maxR: 22 + Math.random() * 14,
+                    life: 1, decay: 0.009, warm: true
+                });
+
+                if (!this.intercepted && this.y > height * 0.16) {
+                    this.intercepted = true;
+                    interceptors.push(new Interceptor(this));
+                }
+                if (this.y > height + 30) this.alive = false;
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                const glow = ctx.createRadialGradient(-4, 0, 1, -10, 0, 22);
+                glow.addColorStop(0, '#FFF8E1');
+                glow.addColorStop(0.38, 'rgba(244, 184, 96, 0.8)');
+                glow.addColorStop(1, 'rgba(229, 169, 60, 0)');
+                ctx.fillStyle = glow;
+                ctx.beginPath();
+                ctx.ellipse(-6, 0, 22, 8.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class DroneUAV {
+            constructor() {
+                const fromLeft = Math.random() < 0.5;
+                this.x = fromLeft ? -30 : width + 30;
+                this.y = height * (0.48 + Math.random() * 0.24);
+                this.vx = (fromLeft ? 1 : -1) * (0.9 + Math.random() * 0.45);
+                this.vy = (Math.random() - 0.5) * 0.15;
+                this.blinkPhase = Math.random() * 60;
+                this.hp = 3;
+                this.alive = true;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy + Math.sin((frameCount + this.blinkPhase) * 0.05) * 0.2;
+                this.blinkPhase++;
+
+                // C-RAM fires rapid tracer bursts at nearby drones
+                if (this.x > 60 && this.x < width - 60 && frameCount % 9 === 0) {
+                    tracers.push(new CRAMTracer(this));
+                }
+
+                if (this.x < -80 || this.x > width + 80 || this.hp <= 0) {
+                    if (this.hp <= 0) spawnExplosion(this.x, this.y, 0.7);
+                    this.alive = false;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                // Drone silhouette
+                ctx.fillStyle = '#E4E4E7';
+                ctx.beginPath();
+                ctx.moveTo(this.vx > 0 ? 10 : -10, 0);
+                ctx.lineTo(this.vx > 0 ? -8 : 8, -4);
+                ctx.lineTo(this.vx > 0 ? -5 : 5, 0);
+                ctx.lineTo(this.vx > 0 ? -8 : 8, 4);
+                ctx.closePath();
+                ctx.fill();
+
+                // Blinking red/white navigation light
+                const on = Math.floor(this.blinkPhase / 12) % 2 === 0;
+                ctx.fillStyle = on ? '#EF4444' : '#FFFFFF';
+                ctx.beginPath();
+                ctx.arc(0, 0, 2.2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Interceptor {
+            constructor(target) {
+                this.target = target;
+                this.x = Math.random() < 0.5 ? width * 0.2 : width * 0.8;
+                this.y = height + 12;
+                this.speed = 6.6;
+                this.angle = -Math.PI / 2;
+                this.alive = true;
+            }
+            update() {
+                if (!this.target || !this.target.alive) {
+                    this.alive = false;
+                    return;
+                }
+                const dx = this.target.x - this.x;
+                const dy = this.target.y - this.y;
+                const dist = Math.hypot(dx, dy) || 1;
+                const desired = Math.atan2(dy, dx);
+                let diff = desired - this.angle;
+                while (diff > Math.PI) diff -= Math.PI * 2;
+                while (diff < -Math.PI) diff += Math.PI * 2;
+                this.angle += diff * 0.14;
+                this.x += Math.cos(this.angle) * this.speed;
+                this.y += Math.sin(this.angle) * this.speed;
+
+                smoke.push({
+                    x: this.x, y: this.y,
+                    vx: (Math.random() - 0.5) * 0.2,
+                    vy: (Math.random() - 0.5) * 0.2,
+                    r: 2.2, maxR: 13,
+                    life: 1, decay: 0.015, warm: false
+                });
+
+                if (dist < 24) {
+                    spawnExplosion((this.x + this.target.x) * 0.5, (this.y + this.target.y) * 0.5, 1.0);
+                    this.target.alive = false;
+                    this.alive = false;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.fillStyle = '#FFF8E1';
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 10, 2.3, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class CRAMTracer {
+            constructor(target) {
+                this.target = target;
+                this.x = width * 0.5 + (Math.random() - 0.5) * 200;
+                this.y = height;
+                const dx = target.x - this.x + (Math.random() - 0.5) * 18;
+                const dy = target.y - this.y + (Math.random() - 0.5) * 18;
+                const dist = Math.hypot(dx, dy) || 1;
+                const speed = 13.5;
+                this.vx = dx / dist * speed;
+                this.vy = dy / dist * speed;
+                this.alive = true;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.target && this.target.alive && Math.hypot(this.target.x - this.x, this.target.y - this.y) < 18) {
+                    this.target.hp -= 1;
+                    this.alive = false;
+                }
+                if (this.y < -20 || this.x < -20 || this.x > width + 20) this.alive = false;
+            }
+            draw() {
+                ctx.strokeStyle = 'rgba(244, 184, 96, 0.9)';
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y);
+                ctx.lineTo(this.x - this.vx * 1.6, this.y - this.vy * 1.6);
+                ctx.stroke();
+            }
+        }
+
+        function spawnExplosion(x, y, scale = 1) {
+            shake = Math.max(shake, 6.5 * scale);
+            flashes.push({ x, y, r: 8, maxR: 120 * scale, alpha: 0.9, decay: 0.085 });
+            shockwaves.push({ x, y, r: 6, speed: 5.0 * scale, alpha: 0.82, decay: 0.032, width: 2.2, color: '255, 243, 209' });
+            shockwaves.push({ x, y, r: 12, speed: 2.6 * scale, alpha: 0.48, decay: 0.018, width: 5.5, color: '229, 169, 60' });
+
+            const count = Math.floor(32 * scale);
+            for (let i = 0; i < count; i++) {
+                const ang = Math.random() * Math.PI * 2;
+                const spd = (1 + Math.random() * 4.4) * scale;
+                debris.push({
+                    x, y,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd,
+                    alpha: 1,
+                    decay: 0.014 + Math.random() * 0.012,
+                    color: Math.random() < 0.65 ? '#F4B860' : '#E5A93C'
+                });
+            }
+        }
+
+        function triggerBallisticSalvo() {
+            showToast('إطلاق موجة صواريخ باليستية — جاري الاعتراض');
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => threats.push(new BallisticMissile()), i * 260);
+            }
+        }
+
+        function triggerDroneSwarm() {
+            showToast('رصد أسراب مسيّرات — تفعيل رشاش C-RAM');
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => drones.push(new DroneUAV()), i * 320);
+            }
+        }
+
+        function triggerFullDefense() {
+            showToast('حالة طوارئ قصوى — اعتراض شامل');
+            triggerBallisticSalvo();
+            setTimeout(triggerDroneSwarm, 350);
+        }
+
+        setInterval(() => {
+            if (threats.length < 1 && Math.random() < 0.72) threats.push(new BallisticMissile());
+            if (drones.length < 1 && Math.random() < 0.4) drones.push(new DroneUAV());
+        }, 4200);
+
+        function animateCanvas() {
+            frameCount++;
+            ctx.clearRect(0, 0, width, height);
+            ctx.save();
+
+            if (shake > 0.2) {
+                ctx.translate((Math.random() - 0.5) * shake * 1.6, (Math.random() - 0.5) * shake * 1.6);
+                shake *= 0.85;
+            } else {
+                shake = 0;
+            }
+
+            // Faint stars
+            ctx.fillStyle = '#F5F5F7';
+            for (const s of stars) {
+                ctx.globalAlpha = s.a;
+                ctx.beginPath();
+                ctx.arc(s.x * width, s.y * height, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+
+            // Subtle desert horizon glow
+            const horizon = ctx.createLinearGradient(0, height * 0.6, 0, height);
+            horizon.addColorStop(0, 'rgba(19, 17, 28, 0)');
+            horizon.addColorStop(1, 'rgba(229, 169, 60, 0.12)');
+            ctx.fillStyle = horizon;
+            ctx.fillRect(0, height * 0.6, width, height * 0.4);
+
+            // Drifting high-altitude clouds
+            for (const c of clouds) {
+                c.x += c.speed;
+                if (c.x > 1.2) c.x = -0.2;
+                const cg = ctx.createRadialGradient(c.x * width, c.y * height, 8, c.x * width, c.y * height, c.rx);
+                cg.addColorStop(0, `rgba(244, 184, 96, ${c.alpha})`);
+                cg.addColorStop(1, 'rgba(19, 17, 28, 0)');
+                ctx.fillStyle = cg;
+                ctx.beginPath();
+                ctx.ellipse(c.x * width, c.y * height, c.rx, c.ry, 0, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Volumetric smoke
+            for (let i = smoke.length - 1; i >= 0; i--) {
+                const p = smoke[i];
+                p.x += p.vx; p.y += p.vy;
+                p.r += (p.maxR - p.r) * 0.03;
+                p.life -= p.decay;
+                if (p.life <= 0) { smoke.splice(i, 1); continue; }
+                const rgb = p.warm ? '230, 180, 130' : '160, 155, 170';
+                ctx.fillStyle = `rgba(${rgb}, ${p.life * 0.16})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Flashes
+            for (let i = flashes.length - 1; i >= 0; i--) {
+                const f = flashes[i];
+                f.r += (f.maxR - f.r) * 0.22;
+                f.alpha -= f.decay;
+                if (f.alpha <= 0) { flashes.splice(i, 1); continue; }
+                const fg = ctx.createRadialGradient(f.x, f.y, 2, f.x, f.y, f.r);
+                fg.addColorStop(0, `rgba(255, 248, 225, ${f.alpha})`);
+                fg.addColorStop(0.45, `rgba(244, 184, 96, ${f.alpha * 0.45})`);
+                fg.addColorStop(1, 'rgba(229, 169, 60, 0)');
+                ctx.fillStyle = fg;
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Dual Shockwaves
+            for (let i = shockwaves.length - 1; i >= 0; i--) {
+                const s = shockwaves[i];
+                s.r += s.speed;
+                s.alpha -= s.decay;
+                if (s.alpha <= 0) { shockwaves.splice(i, 1); continue; }
+                ctx.strokeStyle = `rgba(${s.color}, ${s.alpha})`;
+                ctx.lineWidth = s.width;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            for (let i = threats.length - 1; i >= 0; i--) {
+                threats[i].update(); threats[i].draw();
+                if (!threats[i].alive) threats.splice(i, 1);
+            }
+            for (let i = drones.length - 1; i >= 0; i--) {
+                drones[i].update(); drones[i].draw();
+                if (!drones[i].alive) drones.splice(i, 1);
+            }
+            for (let i = interceptors.length - 1; i >= 0; i--) {
+                interceptors[i].update(); interceptors[i].draw();
+                if (!interceptors[i].alive) interceptors.splice(i, 1);
+            }
+            for (let i = tracers.length - 1; i >= 0; i--) {
+                tracers[i].update(); tracers[i].draw();
+                if (!tracers[i].alive) tracers.splice(i, 1);
+            }
+            for (let i = debris.length - 1; i >= 0; i--) {
+                const d = debris[i];
+                d.vy += 0.075; d.x += d.vx; d.y += d.vy; d.alpha -= d.decay;
+                if (d.alpha <= 0) { debris.splice(i, 1); continue; }
+                ctx.globalAlpha = d.alpha;
+                ctx.fillStyle = d.color;
+                ctx.fillRect(d.x, d.y, 2.5, 2.5);
+                ctx.globalAlpha = 1;
+            }
+
+            ctx.restore();
+            requestAnimationFrame(animateCanvas);
+        }
+
+        /* =========================================================
+           3. Keyboard Controls (Keybinds)
+           ========================================================= */
+        const controlsData = {
+            basic: [
+                { key: 'M', label: 'الجوال' },
+                { key: 'B', label: 'الشنطة' },
+                { key: 'E', label: 'استخدم / اركب / افتح / قم' },
+                { key: 'Q', label: 'سولف مع الناس' },
+                { key: 'Shift', label: 'اركض' },
+                { key: 'T', label: 'الكشاف' },
+                { key: 'G', label: 'اشرب مشروب الطاقة' },
+                { key: '1 2 3', label: 'اختر جوابك' },
+                { key: 'Z / X', label: 'رد على اللاسلكي' }
+            ],
+            car: [
+                { key: 'W', label: 'بنزين' },
+                { key: 'S', label: 'فرامل ورجوع' },
+                { key: 'A / D', label: 'يسار ويمين' },
+                { key: 'Space', label: 'هاند بريك' },
+                { key: 'H', label: 'البوري' },
+                { key: 'L', label: 'الأنوار' },
+                { key: 'E', label: 'انزل' },
+                { key: 'F', label: 'سكّر باب السيارة وأنت برا' }
+            ],
+            launcher: [
+                { key: 'F', label: 'جهّز القاذفة' },
+                { key: 'كلك يسار', label: 'إطلاق' },
+                { key: 'V', label: 'تعرّف على الهدف' },
+                { key: 'G', label: 'رجّع الوحدة مكانها' },
+                { key: 'T', label: 'جهّز ثاد (النقطة 7)' }
+            ],
+            radar: [
+                { key: 'كلك يسار', label: 'تفاصيل الهدف' },
+                { key: 'V', label: 'تعرّف على الهدف' },
+                { key: 'R', label: 'اطلب ذخيرة' },
+                { key: 'E', label: 'قم من الشاشة' }
+            ],
+            mg: [
+                { key: 'كلك يسار', label: 'ارمِ' },
+                { key: 'كلك يمين', label: 'قرّب' },
+                { key: 'R', label: 'بدّل الصناديق' },
+                { key: 'E', label: 'انزل' }
+            ],
+            hood: [
+                { key: 'F', label: 'ارفع باب محلك' },
+                { key: 'Z / X / C', label: 'زد في المزاد 200 / 500 / 1000' }
+            ],
+            commander: [
+                { key: 'Q', label: 'وكيل رقيب وفوق: أوامر القائد' }
+            ]
+        };
+
+        function renderControls(cat) {
+            document.getElementById('controlsGrid').innerHTML = (controlsData[cat] || []).map(item => `
+                <div class="key-row glass-panel rounded-xl px-5 py-4 flex items-center justify-between gap-4">
+                    <span class="text-sm font-bold text-tacticalText">${item.label}</span>
+                    <kbd class="keycap">${item.key}</kbd>
+                </div>
+            `).join('');
+        }
+
+        document.querySelectorAll('#controlsTabs .tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#controlsTabs .tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderControls(btn.dataset.cat);
+            });
+        });
+
+        /* =========================================================
+           4. Server Rules Accordion
+           ========================================================= */
+        const rulesList = [
+            { num: '01', title: 'الاحترام المتبادل', items: ['يمنع السب والشتم والإساءة للأعضاء.', 'يمنع التنمر أو الاستفزاز المتعمد.'] },
+            { num: '02', title: 'المحادثات', items: ['يمنع نشر الرسائل المزعجة أو التكرار (Spam).', 'يمنع الإزعاج والمنشن العشوائي للأعضاء والإدارة.', 'استخدم كل قناة للغرض المخصص لها.'] },
+            { num: '03', title: 'المحتوى', items: ['يمنع نشر المحتوى غير اللائق أو المخالف.', 'يمنع نشر الروابط المشبوهة أو الملفات الضارة.', 'يمنع الإعلان عن سيرفرات أو مشاريع أخرى دون إذن الإدارة.'] },
+            { num: '04', title: 'التسريبات والمشروع', items: ['يمنع نشر معلومات أو تسريبات غير مصرح بها.', 'يمنع انتحال صفة أحد أعضاء فريق التطوير.', 'يمنع نشر معلومات مضللة عن موعد إطلاق الماب أو تحديثاته.'] },
+            { num: '05', title: 'الدعم والشكاوى', items: ['استخدم نظام التذاكر عند الحاجة للمساعدة.', 'يمنع فتح تذاكر عبثية أو مكررة.', 'تعامل باحترام مع فريق الدعم.'] },
+            { num: '06', title: 'الخصوصية والأمان', items: ['يمنع نشر المعلومات الشخصية لأي عضو دون موافقته.', 'يمنع نشر المحادثات الخاصة دون إذن أصحابها.'] },
+            { num: '07', title: 'قرارات الإدارة', items: ['يمنع التحايل على العقوبات أو استخدام حسابات بديلة لتجاوزها.', 'قرارات الإدارة تُحترم، ويمكنك الاعتراض عليها عبر التذكرة.'] }
+        ];
+
+        document.getElementById('rulesGrid').innerHTML = rulesList.map((r, idx) => `
+            <div class="rule-item ${idx === 0 ? 'open' : ''} glass-panel rounded-2xl p-5 cursor-pointer" onclick="this.classList.toggle('open')">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-xs font-bold text-lantern">${r.num}</span>
+                        <h3 class="font-extrabold text-base text-tacticalText">${r.title}</h3>
+                    </div>
+                    <span class="rule-chevron text-xs text-tacticalMuted">▼</span>
+                </div>
+                <div class="rule-body">
+                    <div class="rule-content">
+                        <ul class="pt-3 pr-7 text-xs sm:text-sm text-tacticalMuted space-y-1.5 list-disc">
+                            ${r.items.map(i => `<li>${i}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+
+        /* =========================================================
+           5. IntersectionObserver Scroll Reveal
+           ========================================================= */
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        window.onload = function () {
+            renderControls('basic');
+            animateCanvas();
+            setTimeout(() => threats.push(new BallisticMissile()), 600);
+        };
+    </script>
+</body>
+</html>
